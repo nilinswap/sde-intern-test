@@ -2,6 +2,18 @@
 
 **Do not share this file with the candidate.** Point them at `README.md`.
 
+This file exists on `main` only — the three `bug/*` branches have it deleted,
+so you can hand any of them over as-is. For the **B** tasks, which run on
+`main`, either push a stripped branch:
+
+```bash
+git checkout -b exercise main && git rm -q TEST.md
+git commit -q -m "docs" && git push origin exercise && git checkout main
+```
+
+…or simply do not push `main` at all, and push only the branch that candidate
+needs.
+
 The app is a shopping cart. It needs no explaining — the candidate can look at
 it and know what it is supposed to do, which means all the difficulty sits in
 the debugging, not in understanding the domain.
