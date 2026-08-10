@@ -154,3 +154,4 @@ scripts/                seed + smoke
 
 **`npm run smoke` cannot connect** — the server is not running. Start it in
 another terminal first.
+# sde-intern-test
