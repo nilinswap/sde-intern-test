@@ -45,7 +45,7 @@ export function priceLines(items: readonly CartItem[], catalog: Catalog): Priced
 
 /** Sum of every line total. */
 export function computeSubtotal(lines: readonly PricedLine[]): number {
-  return sumCents(lines.map((line) => line.lineTotalCents));
+  return sumCents(lines.map((line) => line.unitPriceCents));
 }
 
 /**
