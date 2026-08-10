@@ -25,7 +25,7 @@ export function testConfig(overrides: Partial<AppConfig> = {}): AppConfig {
  */
 export const TEST_PRODUCTS: Product[] = [
   { id: 'apple', name: 'Apple', emoji: '🍎', priceCents: 100, category: 'produce', stock: 10 },
-  { id: 'bread', name: 'Bread', emoji: '🍞', priceCents: 250, category: 'bakery', stock: 4 },
+  { id: 'bread', name: 'Bread', emoji: '🍞', priceCents: 200, category: 'bakery', stock: 4 },
   { id: 'cheese', name: 'Cheese', emoji: '🧀', priceCents: 1000, category: 'dairy', stock: 3 },
   { id: 'gone', name: 'Sold Out Thing', emoji: '📦', priceCents: 500, category: 'pantry', stock: 0 },
 ];

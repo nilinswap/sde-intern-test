@@ -12,21 +12,25 @@
 
 import type { Coupon, Product, ProductQuery } from '../types.js';
 
+/**
+ * Prices are all whole dollars on purpose. This is a demo shop, and a total
+ * you can check in your head is worth more here than a realistic one.
+ */
 const CATALOG: Product[] = [
-  { id: 'sourdough', name: 'Sourdough Loaf', emoji: '🍞', priceCents: 650, category: 'bakery', stock: 0 },
-  { id: 'croissant', name: 'Butter Croissant', emoji: '🥐', priceCents: 325, category: 'bakery', stock: 14 },
-  { id: 'eggs', name: 'Free-Range Eggs (12)', emoji: '🥚', priceCents: 420, category: 'dairy', stock: 24 },
+  { id: 'sourdough', name: 'Sourdough Loaf', emoji: '🍞', priceCents: 600, category: 'bakery', stock: 0 },
+  { id: 'croissant', name: 'Butter Croissant', emoji: '🥐', priceCents: 300, category: 'bakery', stock: 14 },
+  { id: 'eggs', name: 'Free-Range Eggs (12)', emoji: '🥚', priceCents: 400, category: 'dairy', stock: 24 },
   { id: 'cheddar', name: 'Aged Cheddar', emoji: '🧀', priceCents: 900, category: 'dairy', stock: 6 },
-  { id: 'butter', name: 'Salted Butter', emoji: '🧈', priceCents: 480, category: 'dairy', stock: 11 },
+  { id: 'butter', name: 'Salted Butter', emoji: '🧈', priceCents: 500, category: 'dairy', stock: 11 },
   { id: 'olive-oil', name: 'Olive Oil 500ml', emoji: '🫒', priceCents: 1800, category: 'pantry', stock: 5 },
-  { id: 'pasta', name: 'Bronze-Cut Pasta', emoji: '🍝', priceCents: 295, category: 'pantry', stock: 40 },
-  { id: 'honey', name: 'Wildflower Honey', emoji: '🍯', priceCents: 1125, category: 'pantry', stock: 3 },
-  { id: 'tomatoes', name: 'Vine Tomatoes', emoji: '🍅', priceCents: 240, category: 'produce', stock: 30 },
-  { id: 'bananas', name: 'Bananas (bunch)', emoji: '🍌', priceCents: 180, category: 'produce', stock: 50 },
-  { id: 'coffee', name: 'Cold Brew Coffee', emoji: '☕', priceCents: 1250, category: 'drinks', stock: 8 },
-  { id: 'orange-juice', name: 'Orange Juice 1L', emoji: '🧃', priceCents: 560, category: 'drinks', stock: 12 },
-  { id: 'chocolate', name: 'Dark Chocolate 70%', emoji: '🍫', priceCents: 375, category: 'treats', stock: 2 },
-  { id: 'ice-cream', name: 'Vanilla Ice Cream', emoji: '🍨', priceCents: 740, category: 'treats', stock: 4 },
+  { id: 'pasta', name: 'Bronze-Cut Pasta', emoji: '🍝', priceCents: 300, category: 'pantry', stock: 40 },
+  { id: 'honey', name: 'Wildflower Honey', emoji: '🍯', priceCents: 1100, category: 'pantry', stock: 3 },
+  { id: 'tomatoes', name: 'Vine Tomatoes', emoji: '🍅', priceCents: 200, category: 'produce', stock: 30 },
+  { id: 'bananas', name: 'Bananas (bunch)', emoji: '🍌', priceCents: 200, category: 'produce', stock: 50 },
+  { id: 'coffee', name: 'Cold Brew Coffee', emoji: '☕', priceCents: 1200, category: 'drinks', stock: 8 },
+  { id: 'orange-juice', name: 'Orange Juice 1L', emoji: '🧃', priceCents: 500, category: 'drinks', stock: 12 },
+  { id: 'chocolate', name: 'Dark Chocolate 70%', emoji: '🍫', priceCents: 400, category: 'treats', stock: 2 },
+  { id: 'ice-cream', name: 'Vanilla Ice Cream', emoji: '🍨', priceCents: 700, category: 'treats', stock: 4 },
 ];
 
 const COUPONS: Coupon[] = [

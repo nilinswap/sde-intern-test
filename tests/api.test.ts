@@ -209,14 +209,14 @@ describe('GET /api/cart', () => {
   });
 
   it('returns a full totals breakdown', async () => {
-    await add('bread', 2); // 2 x $2.50 = $5.00
+    await add('bread', 2); // 2 x $2.00 = $4.00
 
     const { body } = await getJson(`${base}/api/cart`);
 
-    assert.equal(body.totals.subtotal, '$5.00');
-    assert.equal(body.totals.shipping, '$4.99');
-    assert.equal(body.totals.tax, '$0.40');
-    assert.equal(body.totals.total, '$10.39');
+    assert.equal(body.totals.subtotal, '$4.00');
+    assert.equal(body.totals.shipping, '$5.00');
+    assert.equal(body.totals.tax, '$0.40'); // 10% of $4.00
+    assert.equal(body.totals.total, '$9.40'); // 4.00 + 5.00 + 0.40
   });
 
   it('shows shipping as free once the threshold is reached', async () => {
@@ -300,7 +300,7 @@ describe('POST /api/checkout', () => {
     assert.equal(status, 201);
     assert.match(body.order.id, /^ord_/);
     assert.equal(body.order.itemCount, 2);
-    assert.equal(body.order.totals.subtotal, '$5.00');
+    assert.equal(body.order.totals.subtotal, '$4.00');
   });
 
   it('empties the cart afterwards', async () => {

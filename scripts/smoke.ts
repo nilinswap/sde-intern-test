@@ -86,15 +86,15 @@ async function main(): Promise<void> {
   check('add returns 201', added.status === 201, `got ${added.status}`);
   check('the line records the quantity', added.body.lines[0].quantity === 2);
 
-  // 2 x $2.95 = $5.90
+  // 2 x $3.00 = $6.00
   check(
     'the line total is price x quantity',
-    added.body.lines[0].lineTotal === '$5.90',
+    added.body.lines[0].lineTotal === '$6.00',
     `got ${added.body.lines[0].lineTotal}`,
   );
   check(
     'the subtotal counts quantity',
-    added.body.totals.subtotal === '$5.90',
+    added.body.totals.subtotal === '$6.00',
     `got ${added.body.totals.subtotal}`,
   );
 
@@ -130,15 +130,15 @@ async function main(): Promise<void> {
   // --- totals ---------------------------------------------------------
   section('totals');
   await resetCart();
-  await send('POST', '/api/cart/items', { productId: 'coffee', quantity: 2 }); // 2 x $12.50 = $25.00
+  await send('POST', '/api/cart/items', { productId: 'coffee', quantity: 2 }); // 2 x $12.00 = $24.00
 
   const totals = await get('/api/cart');
-  check('subtotal is right', totals.body.totals.subtotal === '$25.00', `got ${totals.body.totals.subtotal}`);
-  check('shipping is charged below the threshold', totals.body.totals.shipping === '$4.99');
-  // 8% of $25.00 = $2.00
-  check('tax is right', totals.body.totals.tax === '$2.00', `got ${totals.body.totals.tax}`);
-  // 25.00 + 4.99 + 2.00
-  check('total adds up', totals.body.totals.total === '$31.99', `got ${totals.body.totals.total}`);
+  check('subtotal is right', totals.body.totals.subtotal === '$24.00', `got ${totals.body.totals.subtotal}`);
+  check('shipping is charged below the threshold', totals.body.totals.shipping === '$5.00');
+  // 10% of $24.00 = $2.40
+  check('tax is right', totals.body.totals.tax === '$2.40', `got ${totals.body.totals.tax}`);
+  // 24.00 + 5.00 + 2.40
+  check('total adds up', totals.body.totals.total === '$31.40', `got ${totals.body.totals.total}`);
   check(
     'total equals subtotal - discount + shipping + tax',
     totals.body.totals.totalCents ===
@@ -152,15 +152,15 @@ async function main(): Promise<void> {
   section('coupons');
   const coupon = await send('POST', '/api/cart/coupon', { code: 'SAVE10' });
   check('a valid coupon applies', coupon.status === 200 && coupon.body.coupon.applied === true);
-  // 10% of $25.00 = $2.50
-  check('the discount is right', coupon.body.totals.discount === '$2.50', `got ${coupon.body.totals.discount}`);
+  // 10% of $24.00 = $2.40
+  check('the discount is right', coupon.body.totals.discount === '$2.40', `got ${coupon.body.totals.discount}`);
   check(
     'the discount is taken once, not once per line',
-    coupon.body.totals.discountCents === 250,
+    coupon.body.totals.discountCents === 240,
     `got ${coupon.body.totals.discountCents}`,
   );
-  // 8% of (25.00 - 2.50) = 8% of 22.50 = 1.80
-  check('tax follows the discount', coupon.body.totals.tax === '$1.80', `got ${coupon.body.totals.tax}`);
+  // 10% of (24.00 - 2.40) = 10% of 21.60 = 2.16
+  check('tax follows the discount', coupon.body.totals.tax === '$2.16', `got ${coupon.body.totals.tax}`);
 
   const badCoupon = await send('POST', '/api/cart/coupon', { code: 'TOTALLYFAKE' });
   check('an unknown coupon is rejected', badCoupon.status === 404, `got ${badCoupon.status}`);

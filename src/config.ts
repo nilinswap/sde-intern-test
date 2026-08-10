@@ -57,9 +57,11 @@ export function loadConfig(): AppConfig {
     port: readInt('PORT', 3000, 1, 65535),
     host: readString('HOST', '127.0.0.1'),
     logLevel: readLogLevel('LOG_LEVEL', 'info'),
-    taxPercent: readInt('STORE_TAX_PERCENT', 8, 0, 100),
+    // 10% tax and a flat $5.00 shipping charge, so any total in the shop can
+    // be checked in your head.
+    taxPercent: readInt('STORE_TAX_PERCENT', 10, 0, 100),
     freeShippingThresholdCents: readInt('STORE_FREE_SHIPPING_CENTS', 5000, 0, 1_000_000),
-    shippingFlatCents: readInt('STORE_SHIPPING_CENTS', 499, 0, 100_000),
+    shippingFlatCents: readInt('STORE_SHIPPING_CENTS', 500, 0, 100_000),
     maxQuantityPerItem: readInt('STORE_MAX_QUANTITY', 99, 1, 1000),
   };
 }

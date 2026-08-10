@@ -56,10 +56,14 @@ that rounds.
 ```
 subtotal  = sum of (unit price x quantity) for each line
 discount  = the coupon, applied once to the subtotal (never per line)
-shipping  = $4.99, or free once the subtotal reaches $50.00
-tax       = 8% of (subtotal - discount)
+shipping  = $5.00, or free once the subtotal reaches $50.00
+tax       = 10% of (subtotal - discount)
 total     = subtotal - discount + shipping + tax
 ```
+
+Every price in the shop is a whole number of dollars, and the rates are round,
+so any total can be checked in your head. For example, 3 bags of pasta at
+$3.00: subtotal $9.00, shipping $5.00, tax $0.90, total **$14.90**.
 
 ### Stock
 
@@ -138,9 +142,9 @@ scripts/                seed + smoke
 | --- | --- | --- |
 | `PORT` | `3000` | Listen port |
 | `LOG_LEVEL` | `info` | `debug` is noisier |
-| `STORE_TAX_PERCENT` | `8` | Sales tax |
+| `STORE_TAX_PERCENT` | `10` | Sales tax |
 | `STORE_FREE_SHIPPING_CENTS` | `5000` | Free shipping threshold |
-| `STORE_SHIPPING_CENTS` | `499` | Flat shipping below the threshold |
+| `STORE_SHIPPING_CENTS` | `500` | Flat shipping below the threshold |
 | `STORE_MAX_QUANTITY` | `99` | Most of one product per cart |
 
 ## Troubleshooting

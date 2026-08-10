@@ -60,14 +60,14 @@ describe('checkout', () => {
 
   describe('when it succeeds', () => {
     it('creates an order with the right lines and totals', () => {
-      harness.cart.addItem('bread', 2); // 2 x $2.50 = $5.00
+      harness.cart.addItem('bread', 2); // 2 x $2.00 = $4.00
 
       const order = checkout(harness);
 
       assert.match(order.id, /^ord_/);
       assert.equal(order.lines.length, 1);
       assert.equal(order.itemCount, 2);
-      assert.equal(order.totals.subtotalCents, 500);
+      assert.equal(order.totals.subtotalCents, 400);
     });
 
     it('records the coupon that was applied', () => {

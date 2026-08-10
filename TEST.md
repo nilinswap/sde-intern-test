@@ -110,10 +110,14 @@ Say so — it saves a fumble that tells you nothing.
 
 ### The symptom
 
-Add 3 bags of pasta ($2.95 each):
+Add 3 bags of pasta ($3.00 each):
 
-- the line says **3 × $2.95 = $8.85** — correct
-- the subtotal says **$2.95** — wrong
+- the line says **3 × $3.00 = $9.00** — correct
+- the subtotal says **$3.00** — wrong
+
+Every price in the shop is a whole dollar and tax is 10%, so the right answer
+is checkable in your head — there is no ambiguity about whether the total is
+wrong.
 
 The line total and the subtotal disagree on the same screen. That contradiction
 is the whole clue.

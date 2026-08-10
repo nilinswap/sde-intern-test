@@ -50,14 +50,14 @@ describe('computeSubtotal', () => {
   });
 
   it('adds up several lines, each with its own quantity', () => {
-    // 2 x $1.00 + 3 x $2.50 = $2.00 + $7.50 = $9.50
+    // 2 x $1.00 + 3 x $2.00 = $2.00 + $6.00 = $8.00
     const result = computeSubtotal(
       lines([
         { productId: 'apple', quantity: 2 },
         { productId: 'bread', quantity: 3 },
       ]),
     );
-    assert.equal(result, 950);
+    assert.equal(result, 800);
   });
 
   it('scales with quantity rather than counting a line once', () => {
@@ -109,12 +109,12 @@ describe('computeDiscount', () => {
     // Three lines totalling $50.00 should still only lose 10%, not 30%.
     const subtotal = computeSubtotal(
       lines([
-        { productId: 'apple', quantity: 10 },
-        { productId: 'bread', quantity: 4 },
-        { productId: 'cheese', quantity: 3 },
+        { productId: 'apple', quantity: 10 }, // $10.00
+        { productId: 'bread', quantity: 5 }, // $10.00
+        { productId: 'cheese', quantity: 3 }, // $30.00
       ]),
     );
-    assert.equal(subtotal, 1000 + 1000 + 3000);
+    assert.equal(subtotal, 5000);
     assert.equal(computeDiscount(subtotal, percentCoupon), 500);
   });
 });
@@ -136,13 +136,13 @@ describe('computeShipping', () => {
 
 describe('computeTax', () => {
   it('taxes the subtotal when there is no discount', () => {
-    // 8% of $50.00 = $4.00
-    assert.equal(computeTax(5000, 0, config), 400);
+    // 10% of $50.00 = $5.00
+    assert.equal(computeTax(5000, 0, config), 500);
   });
 
   it('taxes what is actually spent, after the discount', () => {
-    // 8% of ($50.00 - $5.00) = 8% of $45.00 = $3.60
-    assert.equal(computeTax(5000, 500, config), 360);
+    // 10% of ($50.00 - $5.00) = 10% of $45.00 = $4.50
+    assert.equal(computeTax(5000, 500, config), 450);
   });
 
   it('never goes negative when the discount exceeds the subtotal', () => {
@@ -152,25 +152,25 @@ describe('computeTax', () => {
 
 describe('computeTotals', () => {
   it('adds up a simple cart end to end', () => {
-    // 2 bread at $2.50 = $5.00 subtotal
-    // no coupon, under the free-shipping threshold so $4.99 shipping
-    // tax 8% of $5.00 = $0.40
-    // total = 5.00 + 4.99 + 0.40 = $10.39
+    // 2 bread at $2.00 = $4.00 subtotal
+    // no coupon, under the free-shipping threshold so $5.00 shipping
+    // tax 10% of $4.00 = $0.40
+    // total = 4.00 + 5.00 + 0.40 = $9.40
     const totals = computeTotals(lines([{ productId: 'bread', quantity: 2 }]), null, config);
 
-    assert.equal(totals.subtotalCents, 500);
+    assert.equal(totals.subtotalCents, 400);
     assert.equal(totals.discountCents, 0);
-    assert.equal(totals.shippingCents, 499);
+    assert.equal(totals.shippingCents, 500);
     assert.equal(totals.taxCents, 40);
-    assert.equal(totals.totalCents, 1039);
+    assert.equal(totals.totalCents, 940);
   });
 
   it('applies a coupon, free shipping and tax together', () => {
     // 6 cheese at $10.00 = $60.00 subtotal
     // SAVE10 -> -$6.00
     // over $50 so shipping is free
-    // tax 8% of $54.00 = $4.32
-    // total = 60.00 - 6.00 + 0 + 4.32 = $58.32
+    // tax 10% of $54.00 = $5.40
+    // total = 60.00 - 6.00 + 0 + 5.40 = $59.40
     const totals = computeTotals(
       lines([{ productId: 'cheese', quantity: 6 }]),
       findCoupon('SAVE10')!,
@@ -180,8 +180,8 @@ describe('computeTotals', () => {
     assert.equal(totals.subtotalCents, 6000);
     assert.equal(totals.discountCents, 600);
     assert.equal(totals.shippingCents, 0);
-    assert.equal(totals.taxCents, 432);
-    assert.equal(totals.totalCents, 5832);
+    assert.equal(totals.taxCents, 540);
+    assert.equal(totals.totalCents, 5940);
   });
 
   it('is all zeroes for an empty cart', () => {
