@@ -98,6 +98,14 @@ export function checkout({ cart, catalog, orders, config }: CheckoutDeps): Order
     throw new ConflictError('Your cart is empty');
   }
 
+  // Grab what the order needs before the cart goes away.
+  const coupon = cart.getCoupon();
+  const couponCode = cart.getCouponCode();
+
+  // Empty the cart up front so a double-click on Checkout cannot submit the
+  // same order twice.
+  cart.clear();
+
   const problems = findStockProblems(lines);
   if (problems.length > 0) {
     const summary = problems
@@ -112,8 +120,8 @@ export function checkout({ cart, catalog, orders, config }: CheckoutDeps): Order
     id: nextOrderId(),
     createdAt: Date.now(),
     lines,
-    totals: computeTotals(lines, cart.getCoupon(), config),
-    couponCode: cart.getCouponCode(),
+    totals: computeTotals(lines, coupon, config),
+    couponCode,
     itemCount: countItems(lines),
   };
 
@@ -122,8 +130,6 @@ export function checkout({ cart, catalog, orders, config }: CheckoutDeps): Order
   for (const line of lines) {
     catalog.reduceStock(line.product.id, line.quantity);
   }
-
-  cart.clear();
 
   return order;
 }
