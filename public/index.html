@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corner Store</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='13' font-size='13'>&#128722;</text></svg>"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🛒</span>
+        <div>
+          <h1>Corner Store</h1>
+          <p class="tagline">everything you forgot to buy</p>
+        </div>
+      </div>
+      <div class="cart-pill" id="cart-pill">
+        <span id="pill-count">0 items</span>
+        <strong id="pill-total">$0.00</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="products">
+        <div class="section-head">
+          <h2>Shop</h2>
+          <div class="filters">
+            <select id="category-filter" aria-label="Filter by category">
+              <option value="">All categories</option>
+              <option value="bakery">Bakery</option>
+              <option value="dairy">Dairy</option>
+              <option value="pantry">Pantry</option>
+              <option value="produce">Produce</option>
+              <option value="drinks">Drinks</option>
+              <option value="treats">Treats</option>
+            </select>
+            <input type="search" id="search" placeholder="Search products" aria-label="Search products" />
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <p class="muted">Loading…</p>
+        </div>
+      </section>
+
+      <aside class="cart">
+        <div class="section-head">
+          <h2>Your cart</h2>
+          <button type="button" class="link-button" id="clear-cart">Empty</button>
+        </div>
+
+        <div id="cart-lines" class="cart-lines">
+          <p class="muted empty-cart">Your cart is empty.</p>
+        </div>
+
+        <div class="coupon-row">
+          <input type="text" id="coupon-code" placeholder="Coupon code" aria-label="Coupon code" />
+          <button type="button" id="apply-coupon">Apply</button>
+        </div>
+        <p class="coupon-note" id="coupon-note" hidden></p>
+
+        <div class="totals" id="totals">
+          <div class="totals-row"><span>Subtotal</span><span id="t-subtotal">$0.00</span></div>
+          <div class="totals-row discount" id="row-discount" hidden>
+            <span>Discount</span><span id="t-discount">$0.00</span>
+          </div>
+          <div class="totals-row"><span>Shipping</span><span id="t-shipping">Free</span></div>
+          <div class="totals-row"><span>Tax</span><span id="t-tax">$0.00</span></div>
+          <div class="totals-row grand"><span>Total</span><span id="t-total">$0.00</span></div>
+        </div>
+
+        <p class="shipping-hint" id="shipping-hint" hidden></p>
+
+        <button type="button" class="checkout" id="checkout">Checkout</button>
+        <p class="error-box" id="cart-error" hidden></p>
+        <p class="success-box" id="cart-success" hidden></p>
+      </aside>
+    </main>
+
+    <section class="orders" id="orders-section" hidden>
+      <h2>Recent orders</h2>
+      <div id="order-list"></div>
+    </section>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
