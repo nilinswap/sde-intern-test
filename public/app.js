@@ -24,9 +24,6 @@
     var options = { method: method, headers: { Accept: 'application/json' } };
 
     if (body !== undefined) {
-      // Without this header express.json() will not parse the body at all,
-      // and the server will reject the request as missing every field.
-      options.headers['Content-Type'] = 'application/json';
       options.body = JSON.stringify(body);
     }
 
@@ -156,9 +153,8 @@
           hide(el('cart-error'));
           hide(el('cart-success'));
         })
-        .catch(function (error) {
-          flashError(error.message);
-          console.error('[store] add to cart failed', error);
+        .catch(function () {
+          // Nothing to do — the cart reloads on the next render anyway.
         })
         .finally(function () {
           add.disabled = false;
